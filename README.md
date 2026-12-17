@@ -1,26 +1,56 @@
-# Pneumonia-detection-using-CNN
-This project is a image classification of chest x-rays consisting of 5856 files which are  1.26GB of size in total
+# Pneumonia Detection from Chest X-rays with CNNs
 
-This project has two models model_1 and model_2 which have different activation layers and have a total of 9 layers each
-The dataset was taken from kaggle (https://www.kaggle.com/paultimothymooney/chest-xray-pneumonia)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-orange)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+Two convolutional neural networks, built with TensorFlow/Keras, that classify chest X-rays as **NORMAL** or **PNEUMONIA**. They show how data augmentation and dropout reduce overfitting.
 
-Both the models use convolutional neural network
+## Dataset
 
+[Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) on Kaggle: 5,856 JPEG images (about 1.2 GB).
 
- Model_1 
-________________________________
+| Split | Images |
+|---|---|
+| Train | 5,216 |
+| Validation | 16 |
+| Test | 624 |
 
-This is a standard CNN model containg 9 layers no measures have been taken to prevent overfitting and hence this model performed relatively poorly when compared to model_2
-An overall accuracy of ~ 75% was reached even after training for 50 epochs
+The notebook downloads the dataset automatically, so it isn't stored in this repository.
 
+## Models
 
-Model_2
-________________________________
+Both models use the same convolutional backbone: three Conv2D + MaxPooling blocks (16, 32 and 64 filters), then a dense layer of 128 units, on 200×200 RGB inputs.
 
-This is a standard CNN model containg 9 layers measures such as data agumentation and dropout have been taken to prevent overfitting and hence this model
-performed relatively better when compared to model_1
-An overall accuracy of ~ 85% was reached even after training for 50 epochs
+| | model_1 | model_2 |
+|---|---|---|
+| Activation | ReLU | softsign |
+| Data augmentation | – | random flip, rotation and zoom |
+| Dropout | – | 0.2 |
+| Training | 50 epochs, Adam | 50 epochs, Adam |
+| **Test accuracy** | **74.4%** | **84.1%** |
 
+model_1 reaches 100% training accuracy but only 74% on the test set, a clear sign of overfitting. Augmentation and dropout in model_2 add about 10 percentage points of test accuracy.
 
-To test the models performance few images from the internet from various sources were tested in which model_2 performed better whwn compared to the first model
+## Run it
+
+```bash
+git clone https://github.com/srinathreddychitteti/Pneumonia-detection-using-CNN.git
+cd Pneumonia-detection-using-CNN
+pip install -r requirements.txt
+jupyter notebook project_version-2.ipynb
+```
+
+The first cell downloads the dataset. You need a [Kaggle API key](https://www.kaggle.com/settings): either enter your username and key when prompted, or put `kaggle.json` in the project folder (it is git-ignored). A GPU is recommended for training.
+
+## Limitations and next steps
+
+- **Tiny validation set.** The official split has only 16 validation images, so validation curves are noisy. Holding out 10–20% of the training set (`validation_split` in `image_dataset_from_directory`) would give a more reliable signal.
+- **Class imbalance.** The training set has about 3× more pneumonia images than normal ones. Class weights, plus precision, recall and a confusion matrix, would show the error types better than accuracy alone.
+- **Transfer learning.** Fine-tuning a pretrained backbone (e.g. EfficientNet) is a natural next comparison.
+
+> This is an educational project, not a medical device. It must not be used for diagnosis.
+
+## License
+
+Code: [MIT](LICENSE) © Srinath Reddy Chitteti. The dataset is distributed by its authors under its own license on Kaggle.
