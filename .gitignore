@@ -1,0 +1,10 @@
+# Dataset (downloaded from Kaggle by the notebook)
+chest-xray-pneumonia/
+archive/
+kaggle.json
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+__MACOSX/
+*.keras
+*.h5

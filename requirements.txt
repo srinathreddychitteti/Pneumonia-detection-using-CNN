@@ -1,0 +1,5 @@
+tensorflow>=2.13
+numpy>=1.24
+matplotlib>=3.7
+opendatasets>=0.1.22
+jupyter>=1.0
